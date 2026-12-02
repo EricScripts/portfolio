@@ -38,7 +38,7 @@ include __DIR__ . '/includes/header.php';
     <a class="btn p" href="#projects">Explore my work <span class="btn-arrow" aria-hidden="true">↗</span></a>
     <a class="btn" href="#contact">Let’s talk <span class="btn-arrow" aria-hidden="true">↗</span></a>
   </div>
-  <div class="side l hero-enter"><b>Connect</b><?php if ($hasGithub): ?><a href="<?= e($github) ?>" target="_blank" rel="noopener">GitHub ↗</a><?php else: ?>GitHub: <?= e($github) ?><?php endif; ?><br><a href="#contact">Email ↗</a></div>
+  <div class="side l hero-enter"><b>Connect</b><?php if ($hasGithub): ?><a href="<?= e($github) ?>" target="_blank" rel="noopener noreferrer">GitHub ↗</a><?php else: ?>GitHub: <?= e($github) ?><?php endif; ?><br><a href="#contact">Email ↗</a></div>
   <div class="side r hero-enter"><b>Currently into</b>PHP &amp; MySQL<br>PostgreSQL &amp; Prisma<br>Clean UI design</div>
 </header>
 
@@ -122,7 +122,7 @@ include __DIR__ . '/includes/header.php';
 
 <dialog class="lightbox" id="lightbox" aria-label="Media preview">
   <button class="lightbox-close" type="button" aria-label="Close media preview">×</button>
-  <img id="lightbox-image" src="" alt="" hidden>
+  <img id="lightbox-image" alt="" hidden>
   <div class="lightbox-media" id="lightbox-media" hidden></div>
   <p class="lightbox-status" id="lightbox-status" role="status" aria-live="polite"></p>
 </dialog>

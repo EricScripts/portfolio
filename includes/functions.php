@@ -94,3 +94,28 @@ function creative_video_details($value): ?array {
 
     return null;
 }
+
+function site_url(string $path = ''): string {
+    $envUrl = getenv('SITE_URL');
+    $base = '';
+    if (is_string($envUrl) && $envUrl !== '') {
+        $candidate = rtrim(trim($envUrl), '/');
+        if (is_http_url($candidate)) {
+            $base = $candidate;
+        }
+    } elseif (!empty($_SERVER['HTTP_HOST'])) {
+        $isHttps = (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
+            || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower((string)$_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https');
+        $scheme = $isHttps ? 'https' : 'http';
+        $scriptDir = str_replace('\\', '/', dirname((string)($_SERVER['SCRIPT_NAME'] ?? '/')));
+        $scriptDir = rtrim($scriptDir, '/');
+        $base = $scheme . '://' . $_SERVER['HTTP_HOST'] . $scriptDir;
+    }
+
+    $trimmedPath = ltrim($path, '/');
+    if ($base === '') {
+        return $trimmedPath;
+    }
+
+    return $trimmedPath === '' ? $base . '/' : $base . '/' . $trimmedPath;
+}

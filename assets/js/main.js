@@ -449,6 +449,10 @@
     window.addEventListener('scroll',update,{passive:true});
     window.addEventListener('resize',update);
     update();
+    window.addEventListener('load',updateIndicator);
+    if(document.fonts&&document.fonts.ready){
+      document.fonts.ready.then(updateIndicator);
+    }
     if('IntersectionObserver' in window){
       var observer=new IntersectionObserver(update,{rootMargin:'-40% 0px -40% 0px',threshold:0});
       targets.forEach(function(target){observer.observe(target);});

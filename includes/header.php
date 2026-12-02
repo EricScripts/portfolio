@@ -6,15 +6,20 @@ $siteName = trim((string)($cfg['name_first'] ?? '') . ' ' . (string)($cfg['name_
 $siteRole = (string)($cfg['role'] ?? '');
 $siteTitle = $siteName !== '' ? $siteName . ' — ' . $siteRole : $siteRole;
 $siteDescription = (string)($cfg['tagline'] ?? '');
+$canonicalUrl = site_url();
+$ogImageUrl = site_url('assets/img/photo.png');
 ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="<?= e($siteDescription) ?>">
 <meta name="theme-color" content="#0b1210">
 <meta property="og:type" content="website">
+<?php if (is_http_url($canonicalUrl)): ?>
+<meta property="og:url" content="<?= e($canonicalUrl) ?>">
+<?php endif; ?>
 <meta property="og:title" content="<?= e($siteTitle) ?>">
 <meta property="og:description" content="<?= e($siteDescription) ?>">
-<meta property="og:image" content="assets/img/photo.png">
+<meta property="og:image" content="<?= e($ogImageUrl) ?>">
 <title><?= e($siteTitle) ?></title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A8%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
