@@ -20,6 +20,14 @@ function is_creative_image_path($value): bool {
     return is_file(dirname(__DIR__) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $value));
 }
 
+function is_project_image_path($value): bool {
+    if (!is_string($value) || preg_match('#^assets/img/projects/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:jpe?g|png|webp|gif|svg)$#i', $value) !== 1) {
+        return false;
+    }
+
+    return is_file(dirname(__DIR__) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $value));
+}
+
 function creative_video_details($value): ?array {
     if (!is_string($value) || trim($value) === '') {
         return null;

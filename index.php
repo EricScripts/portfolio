@@ -49,18 +49,32 @@ include __DIR__ . '/includes/header.php';
     <?php foreach ($projects as $i => $p): if (!is_array($p)) continue;
       $points = isset($p['points']) && is_array($p['points']) ? $p['points'] : [];
       $stack = isset($p['stack']) && is_array($p['stack']) ? $p['stack'] : [];
+      $projectImage = $p['image'] ?? '';
+      $hasProjectImage = is_project_image_path($projectImage);
       $projectLink = $p['link'] ?? '';
       $hasProjectLink = is_http_url($projectLink);
+      $githubLink = $p['github'] ?? '';
+      $hasGithubLink = is_http_url($githubLink);
     ?>
     <div class="card" data-reveal>
       <div class="mono n"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></div>
+      <?php if ($hasProjectImage): ?>
+        <div class="project-thumb"><img src="<?= e($projectImage) ?>" alt="<?= e(($p['title'] ?? 'Project') . ' live preview') ?>" loading="lazy"></div>
+      <?php endif; ?>
       <h3><?= e($p['title'] ?? '[Untitled project]') ?></h3>
       <div class="k"><?= e($p['tag'] ?? '') ?></div>
       <p><?= e($p['desc'] ?? '') ?></p>
       <?php if ($points): ?><ul><?php foreach ($points as $pt): ?><li><?= e($pt) ?></li><?php endforeach; ?></ul><?php endif; ?>
       <div class="chips" data-reveal><?php foreach ($stack as $s): ?><span><?= e($s) ?></span><?php endforeach; ?></div>
-      <?php if ($hasProjectLink): ?>
-        <p style="margin:14px 0 0"><a class="mono" style="color:var(--accent)" href="<?= e($projectLink) ?>" target="_blank" rel="noopener noreferrer">View project ↗</a></p>
+      <?php if ($hasProjectLink || $hasGithubLink): ?>
+        <div class="project-links">
+          <?php if ($hasProjectLink): ?>
+            <a class="project-btn primary mono" href="<?= e($projectLink) ?>" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+          <?php endif; ?>
+          <?php if ($hasGithubLink): ?>
+            <a class="project-btn mono" href="<?= e($githubLink) ?>" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <?php endif; ?>
+        </div>
       <?php endif; ?>
     </div>
     <?php endforeach; ?>

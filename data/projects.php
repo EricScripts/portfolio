@@ -25,4 +25,14 @@ return [
         'stack' => ['Web App', 'Research', 'Presentation'],
         'link'  => '',
     ],
+    [
+        'title'  => 'BERMS — Bato Emergency Response',
+        'tag'    => 'Municipal emergency reporting & monitoring',
+        'desc'   => 'A full-stack emergency response and monitoring system for Bato, Leyte enabling residents to report incidents with GPS and agencies to dispatch and generate monthly reports.',
+        'points' => ['Resident SOS reporting, GPS capture & PIN tracking', 'Role-based Admin & Agency Responder dashboards', 'Interactive Leaflet map, PDF & Excel report exports'],
+        'stack'  => ['React', 'TypeScript', 'Hono', 'Cloudflare D1', 'Leaflet'],
+        'image'  => 'assets/img/projects/berms-preview.png',
+        'link'   => 'https://berms-bato-leyte.ericadolfo10.workers.dev',
+        'github' => 'https://github.com/EricScripts/berms-bato-leyte',
+    ],
 ];
