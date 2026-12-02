@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#111b17"/>
+  <rect x="95" y="90" width="610" height="420" rx="28" fill="#22332b" stroke="#4ddf9c" stroke-width="4"/>
+  <circle cx="400" cy="285" r="80" fill="#4ddf9c"/>
+  <path d="m375 238 78 47-78 47z" fill="#0b1210"/>
+  <text x="400" y="470" fill="#eaf1ee" font-family="sans-serif" font-size="26" text-anchor="middle">ROBOTICS Presentation</text>
+</svg>
