@@ -51,25 +51,31 @@ include __DIR__ . '/includes/header.php';
       $stack = isset($p['stack']) && is_array($p['stack']) ? $p['stack'] : [];
       $projectImage = $p['image'] ?? '';
       $hasProjectImage = is_project_image_path($projectImage);
+      $projectAlt = isset($p['image_alt']) && is_string($p['image_alt']) && trim($p['image_alt']) !== ''
+          ? trim($p['image_alt'])
+          : (($p['title'] ?? 'Project') . ' live preview');
       $projectLink = $p['link'] ?? '';
       $hasProjectLink = is_http_url($projectLink);
       $githubLink = $p['github'] ?? '';
       $hasGithubLink = is_http_url($githubLink);
+      $projectBadge = isset($p['badge']) && is_string($p['badge']) ? trim($p['badge']) : '';
     ?>
     <div class="card" data-reveal>
       <div class="mono n"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></div>
       <?php if ($hasProjectImage): ?>
-        <div class="project-thumb"><img src="<?= e($projectImage) ?>" alt="<?= e(($p['title'] ?? 'Project') . ' live preview') ?>" loading="lazy"></div>
+        <div class="project-thumb"><img src="<?= e($projectImage) ?>" alt="<?= e($projectAlt) ?>" loading="lazy"></div>
       <?php endif; ?>
       <h3><?= e($p['title'] ?? '[Untitled project]') ?></h3>
       <div class="k"><?= e($p['tag'] ?? '') ?></div>
       <p><?= e($p['desc'] ?? '') ?></p>
       <?php if ($points): ?><ul><?php foreach ($points as $pt): ?><li><?= e($pt) ?></li><?php endforeach; ?></ul><?php endif; ?>
       <div class="chips" data-reveal><?php foreach ($stack as $s): ?><span><?= e($s) ?></span><?php endforeach; ?></div>
-      <?php if ($hasProjectLink || $hasGithubLink): ?>
+      <?php if ($hasProjectLink || $hasGithubLink || $projectBadge !== ''): ?>
         <div class="project-links">
           <?php if ($hasProjectLink): ?>
             <a class="project-btn primary mono" href="<?= e($projectLink) ?>" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+          <?php elseif ($projectBadge !== ''): ?>
+            <span class="project-badge mono"><?= e($projectBadge) ?></span>
           <?php endif; ?>
           <?php if ($hasGithubLink): ?>
             <a class="project-btn mono" href="<?= e($githubLink) ?>" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
