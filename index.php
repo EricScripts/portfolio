@@ -24,11 +24,14 @@ include __DIR__ . '/includes/header.php';
 <header class="hero" id="top">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="photo-glow" aria-hidden="true"></div>
-  <div class="photo-parallax" id="photo-parallax">
-    <div class="photo" id="photo" role="img" aria-label="<?= e('Portrait of ' . trim((string)($cfg['name_first'] ?? '') . ' ' . (string)($cfg['name_last'] ?? ''))) ?>" style="background-image:url('assets/img/photo.png')"></div>
+  <div class="photo-parallax" id="photo-parallax" aria-hidden="true">
+    <div class="photo-float">
+      <img class="photo" id="photo" src="assets/img/photo.png" alt="<?= e('Portrait of ' . trim((string)($cfg['name_first'] ?? '') . ' ' . (string)($cfg['name_last'] ?? ''))) ?>" width="768" height="782" decoding="async" fetchpriority="high">
+    </div>
   </div>
   <div class="shade" aria-hidden="true"></div>
   <span class="mono corner l">Building in the open</span>
+  <a class="mono corner resume-link" href="assets/cv.pdf" target="_blank" rel="noopener noreferrer">My CV / Resume ↗</a>
   <span class="mono corner r">Web / Systems / Community</span>
   <span class="mono role hero-enter"><?= e($cfg['role'] ?? '') ?></span>
   <span class="mono role-rotator hero-enter" id="role-rotator" data-roles="<?= e($rolesJson) ?>" aria-live="polite"><?= e($roleFallback) ?></span>

@@ -356,27 +356,63 @@
   function initHeroParallax(){
     var hero=document.getElementById('top');
     var photo=document.getElementById('photo-parallax');
-    if(!hero||!photo||reducedMotion||!finePointer)return;
+    if(!hero||!photo||reducedMotion)return;
     var visible=!('IntersectionObserver' in window),frame=0;
+    var target={x:0,y:0,tiltX:0,tiltY:0,scrollY:0};
+    var current={x:0,y:0,tiltX:0,tiltY:0};
 
-    function update(){
-      if(frame||!visible)return;
-      frame=requestAnimationFrame(function(){
-        frame=0;
-        var offset=Math.max(-28,Math.min(42,-hero.getBoundingClientRect().top*.07));
-        photo.style.transform='translate3d(0,'+offset+'px,0)';
+    function render(){
+      frame=0;
+      if(document.hidden||!visible)return;
+      var easing=.12;
+      current.x+=(target.x-current.x)*easing;
+      current.y+=(target.y-current.y)*easing;
+      current.tiltX+=(target.tiltX-current.tiltX)*easing;
+      current.tiltY+=(target.tiltY-current.tiltY)*easing;
+      photo.style.setProperty('--parallax-x',current.x.toFixed(2)+'px');
+      photo.style.setProperty('--parallax-y',(target.scrollY+current.y).toFixed(2)+'px');
+      photo.style.setProperty('--tilt-x',current.tiltX.toFixed(2)+'deg');
+      photo.style.setProperty('--tilt-y',current.tiltY.toFixed(2)+'deg');
+      if(Math.abs(target.x-current.x)>.02||Math.abs(target.y-current.y)>.02||
+        Math.abs(target.tiltX-current.tiltX)>.01||Math.abs(target.tiltY-current.tiltY)>.01){
+        frame=requestAnimationFrame(render);
+      }
+    }
+    function requestRender(){
+      if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(render);
+    }
+    function updateScroll(){
+      target.scrollY=Math.max(-28,Math.min(42,-hero.getBoundingClientRect().top*.07));
+      requestRender();
+    }
+    window.addEventListener('scroll',updateScroll,{passive:true});
+    window.addEventListener('resize',updateScroll);
+    document.addEventListener('visibilitychange',requestRender);
+    if(finePointer){
+      hero.addEventListener('pointermove',function(event){
+        var rect=hero.getBoundingClientRect();
+        var x=(event.clientX-rect.left)/rect.width-.5;
+        var y=(event.clientY-rect.top)/rect.height-.5;
+        target.x=-x*16;
+        target.y=-y*10;
+        target.tiltX=-y*5;
+        target.tiltY=x*7;
+        requestRender();
+      },{passive:true});
+      hero.addEventListener('pointerleave',function(){
+        target.x=target.y=target.tiltX=target.tiltY=0;
+        requestRender();
       });
     }
-    window.addEventListener('scroll',update,{passive:true});
-    window.addEventListener('resize',update);
     if('IntersectionObserver' in window){
       var observer=new IntersectionObserver(function(entries){
         visible=entries.some(function(entry){return entry.isIntersecting;});
-        if(visible)update();
+        if(visible)updateScroll();
+        else if(frame){cancelAnimationFrame(frame);frame=0;}
       },{threshold:0});
       observer.observe(hero);
     }
-    update();
+    updateScroll();
   }
 
   function initCardTilt(){

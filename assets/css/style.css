@@ -21,10 +21,10 @@ a{color:inherit;text-decoration:none}
 .logo i{color:var(--accent);font-style:normal}
 @media(max-width:760px){.logo{display:none}}
 /* hero */
-.photo-parallax{position:absolute;z-index:1;inset:0;pointer-events:none;will-change:transform}
-.photo-glow{position:absolute;z-index:1;inset:8% 16% 2%;background:radial-gradient(ellipse at 50% 45%,rgba(77,223,156,.12),transparent 66%);filter:blur(30px);opacity:.5;pointer-events:none}
-.photo{position:absolute;inset:0;background:center bottom/auto 92% no-repeat;opacity:.92;filter:grayscale(1) brightness(.92) contrast(1.05) drop-shadow(0 0 18px rgba(0,0,0,.9)) drop-shadow(0 12px 24px rgba(0,0,0,.7));-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-@media(max-width:700px){.photo{background-size:auto 70%}}
+.photo-parallax{position:absolute;z-index:1;inset:0;display:grid;place-items:end center;perspective:1500px;transform-style:preserve-3d;transform:perspective(1500px) translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));pointer-events:none;will-change:transform}
+.photo-float{position:relative;display:grid;place-items:end center;width:min(76vw,740px);transform-style:preserve-3d;will-change:transform,opacity}
+.photo-glow{position:absolute;z-index:1;inset:8% 16% 2%;background:radial-gradient(ellipse at 50% 46%,rgba(77,223,156,.22),rgba(67,133,106,.08) 38%,transparent 68%);filter:blur(38px);opacity:.5;pointer-events:none}
+.photo{position:relative;display:block;width:100%;height:auto;max-height:88svh;object-fit:contain;object-position:center bottom;opacity:1;filter:brightness(1.14) saturate(1.04) contrast(1.02) drop-shadow(0 28px 48px rgba(0,0,0,.52)) drop-shadow(0 0 32px rgba(77,223,156,.12));transform:translateZ(42px);transform-style:preserve-3d}
 
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:110px 20px 70px}
 #net{position:absolute;z-index:0;inset:0;width:100%;height:100%}
@@ -32,6 +32,7 @@ a{color:inherit;text-decoration:none}
 .hero>*:not(#net):not(.photo):not(.photo-parallax):not(.photo-glow):not(.shade){position:relative;z-index:3}
 .corner{position:absolute!important;color:var(--muted);top:90px}
 .corner.l{left:28px}.corner.r{right:28px}
+.corner.resume-link{top:48px;right:28px;color:var(--accent)}
 .corner.l::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:10px}
 .role{color:var(--muted);letter-spacing:.3em}
 .role-rotator{display:block;min-height:1.6em;margin-top:8px;color:var(--accent);letter-spacing:.2em;transition:opacity var(--duration-fast) ease,translate var(--duration-fast) ease}
@@ -118,7 +119,7 @@ footer{padding:36px 0;text-align:center;color:var(--muted)}
 .js .hero .lead{animation-delay:500ms}
 .js .hero .btns{animation-delay:620ms}
 .js .hero .side{animation-delay:760ms}
-.js .photo{animation:photo-enter 950ms var(--ease-out) 80ms both}
+.js .photo-float{animation:photo-enter 950ms var(--ease-out) 80ms both,photo-float 8s ease-in-out 1.05s infinite}
 .js .photo-glow{animation:glow-breathe 7s ease-in-out infinite}
 .js h1 em{animation:dot-pulse 2.8s ease-in-out infinite}
 .js [data-reveal]{opacity:0;translate:0 24px;transition:opacity var(--duration-slow) var(--ease-out),translate var(--duration-slow) var(--ease-out);transition-delay:var(--reveal-delay,0ms)}
@@ -136,11 +137,11 @@ footer{padding:36px 0;text-align:center;color:var(--muted)}
 .btn.p::after{content:"";position:absolute;top:-50%;left:-35%;width:30%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);opacity:0;transform:translateX(-180%) skewX(-20deg);pointer-events:none}
 .btn.p:hover::after{opacity:1;transform:translateX(520%) skewX(-20deg);transition:transform 700ms var(--ease-out),opacity var(--duration-fast) ease}
 .nav-indicator{will-change:left,width}
-.photo-parallax{will-change:transform}
 .card::after{will-change:opacity}
 @keyframes page-fade-in{from{opacity:0}to{opacity:1}}
 @keyframes hero-enter{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes photo-enter{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:.92;transform:translate3d(0,0,0)}}
+@keyframes photo-enter{from{opacity:0;scale:.97}to{opacity:1;scale:1}}
+@keyframes photo-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
 @keyframes glow-breathe{0%,100%{opacity:.34;transform:scale(.97)}50%{opacity:.62;transform:scale(1.03)}}
 @keyframes dot-pulse{0%,100%{opacity:1}50%{opacity:.72}}
 @media (hover:hover) and (pointer:fine){
@@ -156,11 +157,18 @@ footer{padding:36px 0;text-align:center;color:var(--muted)}
 @media (max-width:900px),(hover:none){
   .photo-glow{inset:12% 4% 5%;filter:blur(22px);opacity:.3}
 }
+@media(max-width:700px){
+  .photo-float{width:min(86vw,520px)}
+  .photo{max-height:74svh}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .js [data-reveal]{opacity:1;translate:0 0;scale:1}
-  .js .hero-enter,.js .photo{opacity:1;transform:none}
+  .js .hero-enter,.js .photo-float,.js .photo{opacity:1;transform:none}
+  .js .photo-parallax{transform:none!important;will-change:auto}
+  .js .photo-float{animation:none!important;scale:1;will-change:auto}
+  .js .photo{transform:none}
   .js .lightbox{opacity:1;scale:1;translate:0 0}
   .js .lightbox::backdrop{opacity:1;backdrop-filter:none}
   .photo-glow{animation:none;transform:none}

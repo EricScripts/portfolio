@@ -27,4 +27,5 @@ ADDING PROJECTS AND CREATIVE WORK
 ANIMATION CONTROLS
 - Edit the rotating hero titles in the 'roles' array in data/config.php.
 - Tune motion using the --duration-fast, --duration-medium, --duration-slow, and --ease-out variables near the top of assets/css/style.css.
-- The site respects the device's reduced-motion preference. Animation features are initialized separately in assets/js/main.js (revealOnScroll, initNetworkAnimation, initRotatingText, initHeroParallax, initCardTilt, initScrollProgress, and initActiveNavigation).
+- The hero portrait floats and responds to pointer movement on fine-pointer devices. The site respects the device's reduced-motion preference and disables the portrait's 3D movement and float animation when requested.
+- Animation features are initialized separately in assets/js/main.js (revealOnScroll, initNetworkAnimation, initRotatingText, initHeroParallax, initCardTilt, initScrollProgress, and initActiveNavigation).
