@@ -27,5 +27,6 @@ ADDING PROJECTS AND CREATIVE WORK
 ANIMATION CONTROLS
 - Edit the rotating hero titles in the 'roles' array in data/config.php.
 - Tune motion using the --duration-fast, --duration-medium, --duration-slow, and --ease-out variables near the top of assets/css/style.css.
-- The hero portrait floats and responds to pointer movement on fine-pointer devices. The site respects the device's reduced-motion preference and disables the portrait's 3D movement and float animation when requested.
+- The hero role switcher uses a typewriter effect, and the portrait floats and tilts on fine-pointer devices. Tech chips and parallax layers are part of the hero only; reduced-motion disables the hero's continuous and pointer-driven animations.
+- Tune the hero by changing --hero-parallax-strength (0 disables pointer parallax; 1 is the default) and --hero-glow-rgb in assets/css/style.css.
 - Animation features are initialized separately in assets/js/main.js (revealOnScroll, initNetworkAnimation, initRotatingText, initHeroParallax, initCardTilt, initScrollProgress, and initActiveNavigation).

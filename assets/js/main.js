@@ -339,42 +339,77 @@
     if(!element||reducedMotion)return;
     var roles=JSON.parse(element.getAttribute('data-roles')||'[]');
     if(!Array.isArray(roles)||roles.length<2)return;
-    var index=roles.indexOf(element.textContent.trim());
-    if(index<0)index=0;
+    var index=0,position=roles[0].length,deleting=true;
 
-    window.setInterval(function(){
-      if(document.hidden)return;
-      element.classList.add('is-swapping');
-      window.setTimeout(function(){
-        index=(index+1)%roles.length;
-        element.textContent=roles[index];
-        element.classList.remove('is-swapping');
-      },180);
-    },3400);
+    function typeNext(){
+      if(document.hidden){window.setTimeout(typeNext,500);return;}
+      var role=roles[index];
+      if(deleting){
+        position=Math.max(0,position-1);
+        element.textContent=role.slice(0,position);
+        if(position===0){
+          deleting=false;
+          index=(index+1)%roles.length;
+          window.setTimeout(typeNext,320);
+          return;
+        }
+        window.setTimeout(typeNext,38);
+        return;
+      }
+
+      role=roles[index];
+      position=Math.min(role.length,position+1);
+      element.textContent=role.slice(0,position);
+      if(position===role.length){
+        deleting=true;
+        window.setTimeout(typeNext,1500);
+        return;
+      }
+      window.setTimeout(typeNext,62);
+    }
+
+    window.setTimeout(typeNext,1800);
   }
 
   function initHeroParallax(){
     var hero=document.getElementById('top');
     var photo=document.getElementById('photo-parallax');
-    if(!hero||!photo||reducedMotion)return;
+    if(!hero||!photo||reducedMotion||!finePointer)return;
     var visible=!('IntersectionObserver' in window),frame=0;
-    var target={x:0,y:0,tiltX:0,tiltY:0,scrollY:0};
-    var current={x:0,y:0,tiltX:0,tiltY:0};
+    var glow=hero.querySelector('.photo-glow');
+    var network=document.getElementById('net');
+    var chips=hero.querySelectorAll('.tech-chip[data-depth]');
+    var strength=parseFloat(getComputedStyle(hero).getPropertyValue('--hero-parallax-strength'));
+    if(!isFinite(strength))strength=1;
+    var target={x:0,y:0,scrollY:0};
+    var current={x:0,y:0};
 
     function render(){
       frame=0;
       if(document.hidden||!visible)return;
-      var easing=.12;
+      var easing=.1;
       current.x+=(target.x-current.x)*easing;
       current.y+=(target.y-current.y)*easing;
-      current.tiltX+=(target.tiltX-current.tiltX)*easing;
-      current.tiltY+=(target.tiltY-current.tiltY)*easing;
-      photo.style.setProperty('--parallax-x',current.x.toFixed(2)+'px');
-      photo.style.setProperty('--parallax-y',(target.scrollY+current.y).toFixed(2)+'px');
-      photo.style.setProperty('--tilt-x',current.tiltX.toFixed(2)+'deg');
-      photo.style.setProperty('--tilt-y',current.tiltY.toFixed(2)+'deg');
-      if(Math.abs(target.x-current.x)>.02||Math.abs(target.y-current.y)>.02||
-        Math.abs(target.tiltX-current.tiltX)>.01||Math.abs(target.tiltY-current.tiltY)>.01){
+      var shiftX=current.x*strength;
+      var shiftY=current.y*strength;
+      photo.style.setProperty('--photo-x',(shiftX*12).toFixed(2)+'px');
+      photo.style.setProperty('--photo-y',(target.scrollY+shiftY*8).toFixed(2)+'px');
+      photo.style.setProperty('--tilt-x',(-shiftY*6).toFixed(2)+'deg');
+      photo.style.setProperty('--tilt-y',(shiftX*6).toFixed(2)+'deg');
+      hero.style.setProperty('--name-x',(-shiftX*6).toFixed(2)+'px');
+      hero.style.setProperty('--name-y',(-shiftY*4).toFixed(2)+'px');
+      hero.style.setProperty('--network-x',(shiftX*3).toFixed(2)+'px');
+      hero.style.setProperty('--network-y',(shiftY*2).toFixed(2)+'px');
+      if(glow){
+        glow.style.setProperty('--glow-x',(-shiftX*7).toFixed(2)+'px');
+        glow.style.setProperty('--glow-y',(-shiftY*5).toFixed(2)+'px');
+      }
+      chips.forEach(function(chip){
+        var depth=parseFloat(chip.getAttribute('data-depth'))||1;
+        chip.style.setProperty('--chip-x',(shiftX*depth*8).toFixed(2)+'px');
+        chip.style.setProperty('--chip-y',(shiftY*depth*5).toFixed(2)+'px');
+      });
+      if(Math.abs(target.x-current.x)>.01||Math.abs(target.y-current.y)>.01){
         frame=requestAnimationFrame(render);
       }
     }
@@ -388,22 +423,18 @@
     window.addEventListener('scroll',updateScroll,{passive:true});
     window.addEventListener('resize',updateScroll);
     document.addEventListener('visibilitychange',requestRender);
-    if(finePointer){
-      hero.addEventListener('pointermove',function(event){
-        var rect=hero.getBoundingClientRect();
-        var x=(event.clientX-rect.left)/rect.width-.5;
-        var y=(event.clientY-rect.top)/rect.height-.5;
-        target.x=-x*16;
-        target.y=-y*10;
-        target.tiltX=-y*5;
-        target.tiltY=x*7;
-        requestRender();
-      },{passive:true});
-      hero.addEventListener('pointerleave',function(){
-        target.x=target.y=target.tiltX=target.tiltY=0;
-        requestRender();
-      });
-    }
+    hero.addEventListener('pointermove',function(event){
+      var rect=hero.getBoundingClientRect();
+      var x=Math.max(-1,Math.min(1,((event.clientX-rect.left)/rect.width)*2-1));
+      var y=Math.max(-1,Math.min(1,((event.clientY-rect.top)/rect.height)*2-1));
+      target.x=x;
+      target.y=y;
+      requestRender();
+    },{passive:true});
+    hero.addEventListener('pointerleave',function(){
+      target.x=target.y=0;
+      requestRender();
+    });
     if('IntersectionObserver' in window){
       var observer=new IntersectionObserver(function(entries){
         visible=entries.some(function(entry){return entry.isIntersecting;});

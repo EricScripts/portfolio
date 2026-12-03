@@ -8,11 +8,8 @@ $cfg = is_array($cfg) ? $cfg : [];
 $projects = is_array($projects) ? $projects : [];
 $skills = is_array($skills) ? $skills : [];
 $creativeItems = is_array($creativeItems) ? $creativeItems : [];
-$roles = isset($cfg['roles']) && is_array($cfg['roles'])
-    ? array_values(array_filter($cfg['roles'], 'is_string'))
-    : [];
-$roleFallback = $roles[0] ?? 'Web Developer';
-$rolesJson = json_encode($roles, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
+$heroRoles = ['Web Developer', 'Photographer', 'Video Editor'];
+$rolesJson = json_encode($heroRoles, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
 $email = $cfg['email'] ?? '[Your email address]';
 $github = $cfg['github'] ?? '[Your GitHub URL]';
 $hasEmail = is_string($email) && filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
@@ -23,26 +20,39 @@ include __DIR__ . '/includes/header.php';
 <main id="main">
 <header class="hero" id="top">
   <canvas id="net" aria-hidden="true"></canvas>
-  <div class="photo-glow" aria-hidden="true"></div>
+  <div class="photo-glow" id="photo-glow" aria-hidden="true"></div>
+  <h1 class="hero-name" id="hero-name">
+    <span><?= e($cfg['name_first'] ?? '') ?></span><span><?= e($cfg['name_last'] ?? '') ?><em>.</em></span>
+  </h1>
   <div class="photo-parallax" id="photo-parallax" aria-hidden="true">
     <div class="photo-float">
-      <img class="photo" id="photo" src="assets/img/photo.png" alt="<?= e('Portrait of ' . trim((string)($cfg['name_first'] ?? '') . ' ' . (string)($cfg['name_last'] ?? ''))) ?>" width="768" height="782" decoding="async" fetchpriority="high">
+      <img class="photo" id="photo" src="assets/img/photo.png" alt="" width="768" height="782" decoding="async" fetchpriority="high">
     </div>
   </div>
-  <div class="shade" aria-hidden="true"></div>
-  <span class="mono corner l">Building in the open</span>
-  <a class="mono corner resume-link" href="assets/cv.pdf" target="_blank" rel="noopener noreferrer">My CV / Resume ↗</a>
-  <span class="mono corner r">Web / Systems / Community</span>
-  <span class="mono role hero-enter"><?= e($cfg['role'] ?? '') ?></span>
-  <span class="mono role-rotator hero-enter" id="role-rotator" data-roles="<?= e($rolesJson) ?>" aria-live="polite"><?= e($roleFallback) ?></span>
-  <h1><small class="hero-enter hero-first-name"><?= e($cfg['name_first'] ?? '') ?></small><span class="hero-enter hero-last-name"><?= e($cfg['name_last'] ?? '') ?></span><em>.</em></h1>
-  <p class="lead hero-enter"><?= e($cfg['tagline'] ?? '') ?></p>
-  <div class="btns hero-enter">
-    <a class="btn p" href="#projects">Explore my work <span class="btn-arrow" aria-hidden="true">↗</span></a>
-    <a class="btn" href="#contact">Let’s talk <span class="btn-arrow" aria-hidden="true">↗</span></a>
+  <div class="hero-vignette" aria-hidden="true"></div>
+  <div class="hero-foreground">
+    <span class="mono corner l hero-enter">Building in the open</span>
+    <a class="mono corner resume-link hero-enter" href="assets/cv.pdf" target="_blank" rel="noopener noreferrer">My CV / Resume ↗</a>
+    <span class="mono corner r hero-enter">Web / Systems / Community</span>
+    <p class="mono hero-role"><span>IT STUDENT ·</span><span class="role-rotator" id="role-rotator" data-roles="<?= e($rolesJson) ?>" aria-live="off"><?= e($heroRoles[0]) ?></span><span class="typing-caret" aria-hidden="true"></span></p>
+    <div class="tech-chips" aria-hidden="true">
+      <span class="tech-chip" data-depth="0.55">PHP</span>
+      <span class="tech-chip" data-depth="0.8">MySQL</span>
+      <span class="tech-chip" data-depth="1.1">PostgreSQL</span>
+      <span class="tech-chip" data-depth="0.7">Prisma</span>
+      <span class="tech-chip" data-depth="1.05">Camera</span>
+      <span class="tech-chip" data-depth="0.9">Premiere Pro</span>
+    </div>
+    <div class="hero-cta">
+      <p class="lead"><?= e($cfg['tagline'] ?? '') ?></p>
+      <div class="btns">
+        <a class="btn p" href="#projects">Explore my work <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        <a class="btn" href="#contact">Let’s talk <span class="btn-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="side l hero-enter"><b>Connect</b><?php if ($hasGithub): ?><a href="<?= e($github) ?>" target="_blank" rel="noopener noreferrer">GitHub ↗</a><?php else: ?>GitHub: <?= e($github) ?><?php endif; ?><br><a href="#contact">Email ↗</a></div>
+    <div class="side r hero-enter"><b>Currently into</b>PHP &amp; MySQL<br>PostgreSQL &amp; Prisma<br>Clean UI design</div>
   </div>
-  <div class="side l hero-enter"><b>Connect</b><?php if ($hasGithub): ?><a href="<?= e($github) ?>" target="_blank" rel="noopener noreferrer">GitHub ↗</a><?php else: ?>GitHub: <?= e($github) ?><?php endif; ?><br><a href="#contact">Email ↗</a></div>
-  <div class="side r hero-enter"><b>Currently into</b>PHP &amp; MySQL<br>PostgreSQL &amp; Prisma<br>Clean UI design</div>
 </header>
 
 <section id="projects"><div class="wrap">
