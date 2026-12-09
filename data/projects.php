@@ -2,17 +2,6 @@
 // Mag-dugang ug bag-ong project: kopyaha ang usa ka block ug usba. Optional ang 'link'.
 return [
     [
-        'title'     => 'CIVICLINK 360',
-        'tag'       => 'Barangay management & emergency response',
-        'desc'      => 'A platform that helps barangays manage residents, deliver public services and coordinate emergencies.',
-        'points'    => ['Admin, Resident and Responder portals', 'Role-based access control', 'Incident maps, PDF and Excel reports'],
-        'stack'     => ['PHP', 'MySQL', 'Bootstrap 5', 'Chart.js', 'Leaflet'],
-        'image'     => 'assets/img/projects/civiclink360-preview.webp',
-        'image_alt' => 'CIVICLINK 360 barangay management and emergency response portal preview',
-        'link'      => '',
-        'badge'     => 'Case Study · PHP & MySQL',
-    ],
-    [
         'title'     => 'Sellora',
         'tag'       => 'Online shop marketplace',
         'desc'      => 'A buyer and seller marketplace with its own rider delivery service, Sellora Express.',
@@ -49,10 +38,9 @@ return [
         'desc'      => 'A full-stack studio management and client collaboration platform for projects, versioned artwork, pinpoint reviews, invoicing, and public designer portfolios.',
         'points'    => ['Pinpoint artwork commenting & immutable approvals', 'Version control, Kanban tasks & digital asset library', 'Decimal-safe quotations, invoices & Socket.IO chat'],
         'stack'     => ['React', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL'],
-        'image'     => 'assets/img/projects/creativeflow-preview.png',
-        'image_alt' => 'CreativeFlow graphic design studio dashboard preview',
-        'link'      => '',
+        'image'     => 'assets/img/projects/creativeflow-preview.webp',
+        'image_alt' => 'CreativeFlow emerald dark glass studio workspace preview',
+        'link'      => 'https://creativeflow-gray.vercel.app',
         'github'    => 'https://github.com/EricScripts/creativeflow',
-        'badge'     => 'Full-Stack · React & PostgreSQL',
     ],
 ];
