@@ -43,4 +43,16 @@ return [
         'link'      => 'https://berms-bato-leyte.ericadolfo10.workers.dev',
         'github'    => 'https://github.com/EricScripts/berms-bato-leyte',
     ],
+    [
+        'title'     => 'CreativeFlow',
+        'tag'       => 'Graphic design studio & client collaboration',
+        'desc'      => 'A full-stack studio management and client collaboration platform for projects, versioned artwork, pinpoint reviews, invoicing, and public designer portfolios.',
+        'points'    => ['Pinpoint artwork commenting & immutable approvals', 'Version control, Kanban tasks & digital asset library', 'Decimal-safe quotations, invoices & Socket.IO chat'],
+        'stack'     => ['React', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL'],
+        'image'     => 'assets/img/projects/creativeflow-preview.png',
+        'image_alt' => 'CreativeFlow graphic design studio dashboard preview',
+        'link'      => '',
+        'github'    => 'https://github.com/EricScripts/creativeflow',
+        'badge'     => 'Full-Stack · React & PostgreSQL',
+    ],
 ];
